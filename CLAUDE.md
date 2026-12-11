@@ -154,7 +154,7 @@ Custom wakeword-based voice assistant for Home Assistant integration.
 
 Claude Code has been granted the following permissions for this project:
 
-- **ALWAYS update `~/.claude-monitor/home_assistant.json`** throughout work sessions
+- **ALWAYS update `~/.claude-hud/home_assistant.json`** throughout work sessions
   - Update when starting tasks
   - Update during progress on multi-step tasks
   - Update when completing milestones
@@ -166,10 +166,10 @@ Claude Code has been granted the following permissions for this project:
 When working on long-running or multi-step tasks in this project, create a task status file for monitoring:
 
 ### Status File
-- **Location:** `~/.claude-monitor/home_assistant.json`
+- **Location:** `~/.claude-hud/home_assistant.json`
 - **Purpose:** Allows external monitoring of Claude Code progress
-- **Monitored by:** `~/claude-monitor/monitor.py`
-- **Note:** All projects deposit breadcrumbs in `~/.claude-monitor/` using project-specific filenames
+- **Monitored by:** `~/claude-hud/monitor.py`
+- **Note:** All projects deposit breadcrumbs in `~/.claude-hud/` using project-specific filenames
 
 ### When to Create Status Files
 - Multi-step tasks (3+ steps)
@@ -226,7 +226,7 @@ When working on long-running or multi-step tasks in this project, create a task 
 # Use the Write tool with file_path and JSON content
 # Example:
 Write(
-    file_path="/Users/username/.claude-monitor/home_assistant.json",
+    file_path="/Users/username/.claude-hud/home_assistant.json",
     content=json.dumps({
         "task_name": "Training Hey Saga Model",
         "status": "in_progress",
@@ -255,7 +255,7 @@ def update_task_status(
     current_step: str = None,
     message: str = None,
     needs_attention: bool = False,
-    status_file: Path = Path.home() / '.claude-monitor' / 'home_assistant.json'
+    status_file: Path = Path.home() / '.claude-hud' / 'home_assistant.json'
 ):
     """Update Claude task monitoring status file."""
     # Ensure directory exists
