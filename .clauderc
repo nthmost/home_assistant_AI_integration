@@ -25,9 +25,9 @@ Read(//**)
 Write(/home/nthmost/projects/git/home_assistant_AI_integration/**)
 Edit(/home/nthmost/projects/git/home_assistant_AI_integration/**)
 
-# Claude monitor status updates
-Read(/Users/nthmost/.claude-monitor/**)
-Write(/Users/nthmost/.claude-monitor/**)
+# Claude HUD status updates
+Read(/Users/nthmost/.claude-hud/**)
+Write(/Users/nthmost/.claude-hud/**)
 
 # Temporary files for testing (to avoid heredoc permission prompts)
 Write(/tmp/**)
